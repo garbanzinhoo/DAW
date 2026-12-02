@@ -1,7 +1,7 @@
 "use strict";
 
 // Retorna true si un valor és null, undefined o text buit/només espais
-function esBuit(valor){
+export function esBuit(valor){
     return(valor == null || String(valor).trim() == "");
 }
 

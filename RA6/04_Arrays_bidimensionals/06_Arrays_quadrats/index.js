@@ -4,69 +4,94 @@
 6 - Arrays quadrats
 */
 
-function mostrar(array) {
-    console.log(array.map(fila => fila.map(n => String(n).padStart(3)).join(" ")).join("\n"));
+import { demanarEnterEntre } from "../../utils/validacions2.js";
+
+const MIDA_MIN = 1;
+const MIDA_MAX = 10;
+
+// Demanar la mida de l'array
+let m = demanarEnterEntre("Mida de l'array (M)", MIDA_MIN, MIDA_MAX);
+
+// Crear un array de M x M
+let array = [];
+for (let i = 0; i < m; i++) {
+    array[i] = [];
 }
 
-function crear(m, valor) {
-    return Array.from({ length: m }, (_, i) => Array.from({ length: m }, (_, j) => valor(i, j)));
+// Omplir l'array amb els números de l'1 al MxM
+let numero = 1;
+for (let i = 0; i < m; i++) {
+    for (let j = 0; j < m; j++) {
+        array[i][j] = numero;
+        numero++;
+    }
 }
 
-// esDiagonal(i, j): true si està a la diagonal; distancia(i, j): separació respecte la diagonal
-// esSuperior(i, j) / esInferior(i, j): posició respecte la diagonal
-function processar(m, nom, distancia, esSuperior, esInferior) {
-    console.log("=== Diagonal " + nom + " ===");
+// Mostrar l'array (cada fila en una línia)
+let text = "Array de l'1 al " + (m * m) + ":\n";
+for (let i = 0; i < m; i++) {
+    text += array[i].join("  ") + "\n";
+}
+alert(text);
 
-    const array = crear(m, (i, j) => distancia(i, j) + 1);
-    mostrar(array);
-
-    let diagonal = 0, superior = 0, inferior = 0;
-    for (let i = 0; i < m; i++) {
-        for (let j = 0; j < m; j++) {
-            if (distancia(i, j) === 0) diagonal += array[i][j];
-            else if (esSuperior(i, j)) superior += array[i][j];
-            else if (esInferior(i, j)) inferior += array[i][j];
+// 1. Posar 1 a la diagonal major i del 2 a l'M a les altres diagonals
+for (let i = 0; i < m; i++) {
+    for (let j = 0; j < m; j++) {
+        if (j >= i) {
+            array[i][j] = j - i + 1;    // diagonal major o per sobre
+        } else {
+            array[i][j] = i - j + 1;    // per sota de la diagonal major
         }
     }
-    console.log("Suma de la diagonal: " + diagonal);
-    console.log("Suma del triangle superior: " + superior);
-    console.log("Suma del triangle inferior: " + inferior);
-
-    for (let i = 0; i < m; i++) {
-        for (let j = 0; j < m; j++) {
-            if (esSuperior(i, j)) array[i][j] = 0;
-        }
-    }
-    console.log("Triangle superior a 0:");
-    mostrar(array);
-
-    for (let i = 0; i < m; i++) {
-        for (let j = 0; j < m; j++) {
-            if (esInferior(i, j)) array[i][j] = 0;
-        }
-    }
-    console.log("Triangle inferior també a 0:");
-    mostrar(array);
 }
 
-const m = Number(prompt("Mida de l'array (M):"));
-
-if (!Number.isInteger(m) || m < 1) {
-    alert("La mida ha de ser un enter positiu.");
-} else {
-    const inicial = crear(m, (i, j) => i * m + j + 1);
-    console.log("=== Array 1..MxM ===");
-    mostrar(inicial);
-
-    // Diagonal major (de dalt-esquerra a baix-dreta)
-    processar(m, "major",
-        (i, j) => Math.abs(i - j),
-        (i, j) => j > i,
-        (i, j) => j < i);
-
-    // Diagonal major inversa (de dalt-dreta a baix-esquerra)
-    processar(m, "major inversa",
-        (i, j) => Math.abs(i + j - (m - 1)),
-        (i, j) => i + j < m - 1,
-        (i, j) => i + j > m - 1);
+// 2. Mostrar l'array
+text = "Array amb 1 a la diagonal major:\n";
+for (let i = 0; i < m; i++) {
+    text += array[i].join("  ") + "\n";
 }
+alert(text);
+
+// 3, 4 i 5. Sumar la diagonal major i els dos triangles
+let sumaDiagonal = 0;
+let sumaSuperior = 0;
+let sumaInferior = 0;
+for (let i = 0; i < m; i++) {
+    for (let j = 0; j < m; j++) {
+        if (i == j) {
+            sumaDiagonal += array[i][j];    // a la diagonal: fila igual a columna
+        } else if (j > i) {
+            sumaSuperior += array[i][j];    // per sobre: columna més gran que la fila
+        } else {
+            sumaInferior += array[i][j];    // per sota: columna més petita que la fila
+        }
+    }
+}
+alert("Suma de la diagonal major: " + sumaDiagonal +
+      "\nSuma del triangle superior: " + sumaSuperior +
+      "\nSuma del triangle inferior: " + sumaInferior);
+
+// 6. Omplir el triangle superior amb 0s
+for (let i = 0; i < m; i++) {
+    for (let j = 0; j < m; j++) {
+        if (j > i) {
+            array[i][j] = 0;
+        }
+    }
+}
+
+// 7. Omplir el triangle inferior amb 0s
+for (let i = 0; i < m; i++) {
+    for (let j = 0; j < m; j++) {
+        if (j < i) {
+            array[i][j] = 0;
+        }
+    }
+}
+
+// 8. Mostrar l'array
+text = "Triangles a 0:\n";
+for (let i = 0; i < m; i++) {
+    text += array[i].join("  ") + "\n";
+}
+alert(text);
