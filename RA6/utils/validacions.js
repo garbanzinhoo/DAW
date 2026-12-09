@@ -44,6 +44,43 @@ export function prova (){
     alert("Funciona")
 }
 
+// Intercanvia els elements de les posicions i i j (modifica l'array)
+export function intercanviar(llista, i, j){
+    let temp = llista[i];
+    llista[i] = llista[j];
+    llista[j] = temp;
+}
+
+// Retorna una còpia ordenada (bombolla). creixent = true de petit a gran, false al revés
+export function ordenarArray(llista, creixent = true){
+    let copia = llista.slice();
+    for (let i = 0; i < copia.length - 1; i++){
+        for (let j = 0; j < copia.length - 1 - i; j++){
+            if ((creixent && copia[j] > copia[j + 1]) || (!creixent && copia[j] < copia[j + 1])){
+                intercanviar(copia, j, j + 1);
+            }
+        }
+    }
+    return copia;
+}
+
+// Retorna la posició del valor dins un array ordenat de petit a gran, o -1 si no hi és
+export function cercaBinaria(llista, valor){
+    let inici = 0;
+    let fi = llista.length - 1;
+    while (inici <= fi){
+        let mig = Math.floor((inici + fi) / 2);
+        if (llista[mig] == valor){
+            return mig;
+        } else if (llista[mig] < valor){
+            inici = mig + 1;   // el valor està a la meitat de la dreta
+        } else {
+            fi = mig - 1;      // el valor està a la meitat de l'esquerra
+        }
+    }
+    return -1;
+}
+
 // Calculadora: fa l'operació indicada (+, -, *, /, %) entre dos números
 function calculadora(num1, num2, operacio){
     if (!esNumero(num1) || !esNumero(num2)){

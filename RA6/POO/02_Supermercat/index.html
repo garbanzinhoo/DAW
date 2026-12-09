@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2 - Supermercat</title>
+    <script type="module" src="index.js"></script>
+</head>
+<body>
+    <h1>Supermercat</h1>
+
+    <!-- Llegir un article i afegir-lo a la cistella -->
+    <label for="codi">Codi de l'article:</label>
+    <input type="text" id="codi">
+    <button id="llegir">Llegir article</button>
+
+    <!-- Opcional: eliminar un article de la cistella pel seu codi -->
+    <button id="eliminar">Eliminar de la cistella</button>
+
+    <br><br>
+
+    <!-- Acabar la compra i mostrar el tiquet -->
+    <button id="finalitzar">Finalitzar compra</button>
+
+    <!-- Aquí el JS mostrarà els articles comprats i el total -->
+    <div id="resultat"></div>
+</body>
+</html>

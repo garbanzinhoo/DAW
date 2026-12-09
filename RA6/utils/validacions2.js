@@ -492,6 +492,23 @@ export function maxArray(llista){
     return max;
 }
 
+// Retorna la posició del valor dins un array ordenat de petit a gran, o -1 si no hi és
+export function cercaBinaria(llista, valor){
+    let inici = 0;
+    let fi = llista.length - 1;
+    while (inici <= fi){
+        let mig = Math.floor((inici + fi) / 2);
+        if (llista[mig] == valor){
+            return mig;
+        } else if (llista[mig] < valor){
+            inici = mig + 1;   // el valor està a la meitat de la dreta
+        } else {
+            fi = mig - 1;      // el valor està a la meitat de l'esquerra
+        }
+    }
+    return -1;
+}
+
 // Retorna una còpia ordenada (bombolla). creixent = true de petit a gran, false al revés
 export function ordenarArray(llista, creixent = true){
     let copia = llista.slice();
