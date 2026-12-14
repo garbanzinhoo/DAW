@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4 - Biblioteca</title>
+    <script type="module" src="index.js"></script>
+</head>
+<body>
+    <h1>Biblioteca</h1>
+
+    <!-- Dades del llibre -->
+    <p>
+        <label for="isbn">ISBN:</label><br>
+        <input type="text" id="isbn">
+    </p>
+    <p>
+        <label for="titol">Títol:</label><br>
+        <input type="text" id="titol">
+    </p>
+    <p>
+        <label for="autor">Autor:</label><br>
+        <input type="text" id="autor">
+    </p>
+    <p>
+        <label for="tematica">Temàtica:</label><br>
+        <select id="tematica">
+            <option value="Novel·la">Novel·la</option>
+            <option value="Ciència-ficció">Ciència-ficció</option>
+            <option value="Fantasia">Fantasia</option>
+            <option value="Història">Història</option>
+            <option value="Ciència">Ciència</option>
+            <option value="Informàtica">Informàtica</option>
+            <option value="Poesia">Poesia</option>
+        </select>
+    </p>
+    <p>
+        <label for="resum">Resum:</label><br>
+        <textarea id="resum" rows="4" cols="40"></textarea>
+    </p>
+
+    <!-- Botons -->
+    <button id="afegir">Afegir llibre</button>
+    <button id="mostrar">Mostrar tots els llibres</button>
+    <!-- Opcional: mostra només els de la temàtica seleccionada a dalt -->
+    <button id="filtrar">Mostrar per temàtica</button>
+
+    <!-- Aquí el JS mostrarà els llibres -->
+    <div id="resultat"></div>
+</body>
+</html>

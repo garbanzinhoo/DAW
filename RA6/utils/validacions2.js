@@ -634,6 +634,19 @@ export function barrejarArray(llista){
     return copia;
 }
 
+export function ordenarAscendent(llista) {
+    for (let i = 0; i < llista.length - 1; i++) {
+        for (let j = i + 1; j < llista.length; j++) {
+            // Si estan al revés, s'intercanvien
+            if (llista[i] > llista[j]) {
+                let aux = llista[i];
+                llista[i] = llista[j];
+                llista[j] = aux;
+            }
+        }
+    }
+    return llista;
+}
 
 /* ============================== PROVES ============================== */
 
