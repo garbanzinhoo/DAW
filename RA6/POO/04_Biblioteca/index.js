@@ -6,7 +6,7 @@
 
 // ===== Dades =====
 
-const BIBLIOTECA = [];   // comença buida: els llibres els afegeix l'usuari
+const BIBLIOTECA = [];   
 
 // ===== Elements de la pàgina =====
 
@@ -33,7 +33,7 @@ function buscarISBN(codi) {
     for (let i = 0; i < BIBLIOTECA.length; i++) {
         if (BIBLIOTECA[i].isbn == codi) {
             ndx = i;     // trobat: guardem la posició
-            break;       // ja no cal seguir buscant
+            break;       
         }
     }
     return ndx;

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>6 - Agenda de contactes</title>
+    <script type="module" src="index.js"></script>
+</head>
+<body>
+    <h1>Agenda de contactes</h1>
+
+    <!-- 1. Nou contacte -->
+    <h2>Nou contacte</h2>
+    <p>
+        <label for="nom">Nom:</label><br>
+        <input type="text" id="nom">
+    </p>
+    <p>
+        <label for="telefon">Telèfon:</label><br>
+        <input type="text" id="telefon">
+    </p>
+    <p>
+        <label for="email">Email:</label><br>
+        <input type="text" id="email">
+    </p>
+    <button id="afegir">Afegir contacte</button>
+
+    <!-- 2. Telèfon addicional (i 4. eliminar) a partir del telèfon principal -->
+    <h2>Contacte existent</h2>
+    <p>
+        <label for="telefonPrincipal">Telèfon principal del contacte:</label><br>
+        <input type="text" id="telefonPrincipal">
+    </p>
+    <p>
+        <label for="telefonAddicional">Telèfon addicional:</label><br>
+        <input type="text" id="telefonAddicional">
+    </p>
+    <button id="afegirTelefon">Afegir telèfon addicional</button>
+    <!-- Opcional: elimina el contacte del telèfon principal escrit a dalt -->
+    <button id="eliminar">Eliminar contacte</button>
+
+    <!-- 3. Mostrar -->
+    <h2>Agenda</h2>
+    <button id="mostrar">Mostrar agenda</button>
+
+    <!-- Aquí el JS mostrarà els resultats -->
+    <div id="resultat"></div>
+</body>
+</html>
