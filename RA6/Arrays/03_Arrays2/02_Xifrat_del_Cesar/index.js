@@ -4,7 +4,7 @@
 2 - El xifrat del Cèsar
 */
 
-import { demanarEnterEntre } from "../../utils/validacions2.js";
+import { demanarEnterEntre } from "../../../utils/validacions.js";
 
 const ABC = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 const MIN_DESPLACAMENT = 1;

@@ -1,6 +1,6 @@
 "use strict";
 
-import { intercanviar } from "../../utils/validacions2.js";
+import { intercanviar } from "../../../utils/validacions.js";
 
 /*
 8 - Ordenar arrays

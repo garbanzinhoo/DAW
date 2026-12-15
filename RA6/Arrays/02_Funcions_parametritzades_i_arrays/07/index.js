@@ -1,6 +1,6 @@
 "use strict";
 
-import { intercanviar } from "../../utils/validacions2.js";
+import { intercanviar } from "../../../utils/validacions.js";
 
 /*
 7 - Barrejar els elements d'un array

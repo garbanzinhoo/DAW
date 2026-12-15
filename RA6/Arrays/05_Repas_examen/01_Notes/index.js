@@ -9,8 +9,7 @@ Mostra en un sol alert: les notes separades per comes, la mitjana, la màxima,
 la mínima i quants aprovats hi ha (nota >= 5).
 */
 
-import { esEnter, estaEntre } from "../../utils/validacions.js";
-import { demanarEnterEntre, maxArray, minArray, mitjanaArray } from "../../utils/validacions2.js";
+import { esEnter, estaEntre, demanarEnterEntre, maxArray, minArray, mitjanaArray } from "../../../utils/validacions.js";
 
 const MIN = 0;
 const MAX = 10;

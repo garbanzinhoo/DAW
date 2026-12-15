@@ -1,7 +1,7 @@
 "use strict";
 
 
-import { esEnter, estaEntre } from "../../utils/validacions.js";
+import { esEnter, estaEntre } from "../../../utils/validacions.js";
 const MIN = 1;
 const MAX = 100;
 const MIN_QUANTITAT = 1;

@@ -9,7 +9,7 @@ Si la nota mínima és inferior a 5, ha de dir que no aprova el mòdul.
 En cas contrari, ha de calcular la mitjana i mostrar el resultat.
 */
 
-import { esEnter, estaEntre } from "../../utils/validacions.js";
+import { esEnter, estaEntre } from "../../../utils/validacions.js";
 
 const MIN = 1;
 const MAX = 10;

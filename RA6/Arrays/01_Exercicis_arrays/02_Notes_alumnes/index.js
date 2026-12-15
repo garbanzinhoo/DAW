@@ -9,7 +9,7 @@ Després ha de comptar quants han suspès i quants han aprovat.
 Finalment, haurà de mostrar les notes dels aprovats i calcular la mitjana només dels aprovats.
 */
 
-import { esEnter, estaEntre } from "../../utils/validacions.js";
+import { esEnter, estaEntre } from "../../../utils/validacions.js";
 
 
 const MIN = 1;

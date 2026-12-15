@@ -1,6 +1,6 @@
 "use strict";
 
-import { esEnter, estaEntre } from "../../utils/validacions.js";
+import { esEnter, estaEntre } from "../../../utils/validacions.js";
 
 /*
 2 - Mostrar els valors d'un array

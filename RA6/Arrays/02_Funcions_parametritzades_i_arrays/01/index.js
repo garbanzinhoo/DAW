@@ -10,7 +10,7 @@ Resum: Una funció que demani la longitud de l'array y el numero que ha de tindr
 
 */
 
-import { esEnter } from "../../utils/validacions.js";
+import { esEnter } from "../../../utils/validacions.js";
 
 let longitud = prompt("Digues la longitud de l'array:");
 let valor = prompt("Digues el valor:");

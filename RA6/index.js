@@ -20,7 +20,7 @@ do{
     }
 }while(intents <= 7 && encertat === false);
 */
-import { mitjanaArray, ordenarAscendent } from "./utils/validacions2.js";
+import { mitjanaArray, ordenarAscendent } from "./utils/validacions.js";
 
 let nAlumnes = Number(prompt("Digues quants alumnes sou"));
 let notes = [];

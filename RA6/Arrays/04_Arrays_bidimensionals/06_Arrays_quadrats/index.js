@@ -4,7 +4,7 @@
 6 - Arrays quadrats
 */
 
-import { demanarEnterEntre } from "../../utils/validacions2.js";
+import { demanarEnterEntre } from "../../../utils/validacions.js";
 
 const MIDA_MIN = 1;
 const MIDA_MAX = 10;

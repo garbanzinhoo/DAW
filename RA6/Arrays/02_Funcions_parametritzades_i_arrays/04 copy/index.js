@@ -9,7 +9,7 @@ Paràmetre d'entrada: pregunta que se li ha de fer a l'usuari.
 Paràmetre d'entrada: quants valors ha d'introduir l'usuari (opcionalment es pot afegir el valor mínim i el màxim).
 Valor de retorn: l'array amb les dades introduïdes.
 */
-import { esEnter, estaEntre } from "../../utils/validacions.js";
+import { esEnter, estaEntre } from "../../../utils/validacions.js";
 const MIN = 1;
 const MAX = 100;
 const MIN_QUANTITAT = 1;
